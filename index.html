@@ -125,7 +125,8 @@
 
   /* ---------- hero ---------- */
   .hero{background:#FFFFFF;color:var(--ink);padding:clamp(26px,4.5vw,54px) 0 clamp(48px,6vw,80px);position:relative}
-  .hero-center{display:flex;flex-direction:column;align-items:center;text-align:center}
+  .hero-center{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;padding-block:clamp(26px,5vw,70px)}
+  .hero-center > *:not(.hero-hands){position:relative;z-index:1}
   .hero h1{font-size:clamp(42px,6.6vw,92px);letter-spacing:-.045em;line-height:.98;max-width:15ch}
   .hero h1 em{font-style:normal;position:relative;z-index:0;white-space:nowrap}
   .hero h1 em::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.09em;height:.055em;background:var(--ink);z-index:-1;border-radius:99px}
@@ -134,8 +135,8 @@
   .hero-actions small{color:var(--muted);font-size:14px;display:flex;align-items:center;gap:8px}
   .dot{width:8px;height:8px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px rgba(255,255,255,.18)}
 
-  .hero-hands{position:relative;margin:clamp(10px,2.5vw,28px) 0 0;width:min(100%,1060px);aspect-ratio:16/6.2;overflow:hidden}
-  .hero-hands img{width:100%;height:100%;object-fit:cover;object-position:center 54%;filter:grayscale(1) brightness(1.05) contrast(1.28)}
+  .hero-hands{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:0;margin:0;width:min(1180px,114%);aspect-ratio:16/6.6;overflow:hidden;pointer-events:none}
+  .hero-hands img{width:100%;height:100%;object-fit:cover;object-position:center 54%;opacity:.52;filter:grayscale(1) brightness(1.05) contrast(1.28)}
   .hero-hands::after{content:"";position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(90deg,#fff 0,rgba(255,255,255,0) 16%,rgba(255,255,255,0) 84%,#fff 100%),linear-gradient(180deg,#fff 0,rgba(255,255,255,0) 20%,rgba(255,255,255,0) 76%,#fff 100%)}
 
   /* franja de clientes */
@@ -147,7 +148,8 @@
   .tlogo:hover img{filter:none;opacity:1}
   @media (max-width:560px){ .tlogo{width:112px;height:64px;border-radius:13px;padding:9px} .trust-row{gap:10px} }
   @media (max-width:900px){
-    .hero-hands{aspect-ratio:16/8.4}
+    .hero-hands{top:30%;width:128%;aspect-ratio:16/9}
+    .hero-hands img{opacity:.4}
   }
 
   /* ---------- presentación oscura ---------- */
@@ -369,7 +371,10 @@
 <!-- ================= HERO ================= -->
 <section class="hero inv">
   <div class="wrap hero-center">
-    <h1 class="reveal">Comunicación <em>comercial</em> para líderes y empresas</h1>
+    <figure class="hero-hands" aria-hidden="false">
+      <img src="img/manos.jpg" alt="Una mano humana y una mano robótica articulada se acercan hasta casi tocarse sobre un fondo claro" width="1800" height="1200" fetchpriority="high">
+    </figure>
+    <h1 class="reveal" style="transition-delay:.1s">Comunicación <em>comercial</em> para líderes y empresas</h1>
     <p class="hero-sub reveal" style="transition-delay:.12s">Somos una empresa de comunicación comercial. Trabajamos con líderes y empresas sobre la percepción de tu marca, tu reputación y tu capacidad comercial.</p>
     <div class="hero-actions reveal" style="transition-delay:.24s">
       <a class="btn" href="#contacto">
@@ -378,9 +383,6 @@
       </a>
       <small><span class="dot" aria-hidden="true"></span>Respondemos en el día</small>
     </div>
-    <figure class="hero-hands reveal" style="transition-delay:.34s">
-      <img src="img/manos.jpg" alt="Una mano humana y una mano robótica articulada se acercan hasta casi tocarse sobre un fondo claro" width="1800" height="1200" fetchpriority="high">
-    </figure>
   </div>
 
   <div class="wrap trust reveal" id="clientes" style="transition-delay:.42s">

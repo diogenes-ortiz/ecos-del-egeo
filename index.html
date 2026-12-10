@@ -58,6 +58,7 @@
     --radius:28px;
     --wrap:1240px;
     --gutter:clamp(18px,4vw,48px);
+    --ocre:#CC7722;
     --display:"Raleway", "Helvetica Neue", Helvetica, Arial, sans-serif;
     --body:"Helvetica Neue", Helvetica, Arial, sans-serif;
   }
@@ -80,8 +81,9 @@
   .btn{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-family:var(--display);font-weight:600;font-size:17px;cursor:pointer;border:0;background:none;padding:0;color:inherit}
   .btn .pill{background:var(--ink);color:var(--on-ink);padding:14px 26px;border-radius:99px;transition:opacity .25s}
   .btn .arrow{width:50px;height:50px;border-radius:50%;border:2px solid var(--ink);color:var(--ink);display:grid;place-items:center;transition:transform .3s, background .25s}
-  .btn:hover .arrow{transform:rotate(-45deg);background:var(--ink);color:var(--on-ink)}
-  .btn:hover .pill{opacity:.82}
+  .btn:hover .arrow{transform:rotate(-45deg);background:var(--ocre);border-color:var(--ocre);color:#fff}
+  .btn:hover .pill{background:var(--ocre);color:#fff}
+  .btn-ghost:hover{background:var(--ocre);border-color:var(--ocre);color:#fff}
   .btn-ghost{display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--ink);border-radius:99px;padding:9px 18px;font-size:15px;text-decoration:none;font-weight:500;transition:background .2s,color .2s}
   .btn-ghost:hover{background:var(--ink);color:var(--on-ink)}
 
@@ -91,7 +93,7 @@
   header.scrolled{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 #E2E2E2}
   .nav{display:flex;align-items:center;justify-content:space-between;height:78px}
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:700;letter-spacing:.02em;font-size:15px;text-transform:uppercase}
-  .brand img{width:40px;height:40px}
+  .brand{letter-spacing:.06em}
   /* espiral del logo: blanca sobre negro, negra sobre blanco */
   img[src*="jEC35aB2m8LPW0bCZ0dQqjBYTL0"]{filter:brightness(0) invert(1)}
   .inv img[src*="jEC35aB2m8LPW0bCZ0dQqjBYTL0"]{filter:brightness(0)}
@@ -130,13 +132,15 @@
   .hero h1{font-size:clamp(42px,6.6vw,92px);letter-spacing:-.045em;line-height:.98;max-width:15ch}
   .hero h1 em{font-style:normal;position:relative;z-index:0;white-space:nowrap}
   .hero h1 em::after{content:"";position:absolute;left:-2%;right:-2%;bottom:.09em;height:.055em;background:var(--ink);z-index:-1;border-radius:99px}
+  .ocre{color:var(--ocre)}
   .hero-sub{font-size:clamp(17px,1.5vw,20px);color:var(--muted);max-width:640px;margin:26px auto 34px}
   .hero-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:22px}
   .hero-actions small{color:var(--muted);font-size:14px;display:flex;align-items:center;gap:8px}
   .dot{width:8px;height:8px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px rgba(255,255,255,.18)}
 
   .hero-hands{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:0;margin:0;width:min(1180px,114%);aspect-ratio:16/6.6;overflow:hidden;pointer-events:none}
-  .hero-hands img{width:100%;height:100%;object-fit:cover;object-position:center 54%;opacity:.52;filter:grayscale(1) brightness(1.05) contrast(1.28)}
+  .hero-hands img{width:100%;height:100%;object-fit:cover;object-position:center 54%;opacity:.52;filter:grayscale(1) brightness(1.06) contrast(1.55)}
+  .hero-hands::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background-image:radial-gradient(#000 .9px,transparent 1px);background-size:4px 4px;opacity:.22;-webkit-mask-image:radial-gradient(62% 58% at 50% 50%,#000 25%,transparent 78%);mask-image:radial-gradient(62% 58% at 50% 50%,#000 25%,transparent 78%)}
   .hero-hands::after{content:"";position:absolute;inset:-1px;pointer-events:none;background:linear-gradient(90deg,#fff 0,rgba(255,255,255,0) 16%,rgba(255,255,255,0) 84%,#fff 100%),linear-gradient(180deg,#fff 0,rgba(255,255,255,0) 20%,rgba(255,255,255,0) 76%,#fff 100%)}
 
   /* franja de clientes */
@@ -169,8 +173,8 @@
   .head p{max-width:420px;color:var(--muted)}
 
   /* ---------- socio estratégico ---------- */
-  .partner{background:var(--dark);color:var(--ink);padding-top:0}
-  .partner-card{background:var(--paper);color:var(--ink);border-radius:var(--radius);padding:clamp(28px,5vw,64px);display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(30px,5vw,60px);align-items:center}
+  .partner{background:var(--dark);color:var(--ink);padding-top:clamp(54px,7vw,96px)}
+  .partner-card{background:var(--paper);color:var(--ink);border-radius:var(--radius);padding:clamp(28px,5vw,64px);display:block}
   .partner h2{font-size:clamp(36px,4.8vw,64px);margin-bottom:24px}
   .partner h2 span{color:var(--muted)}
   .partner-lead{color:var(--muted);font-size:18px;margin-bottom:34px;max-width:560px}
@@ -180,28 +184,42 @@
   .flow li b{display:block;font-family:var(--display);font-size:16px;font-weight:600;margin-bottom:4px}
   .flow-result{display:flex;align-items:center;gap:14px;background:var(--ink);color:var(--on-ink);border-radius:99px;padding:10px 22px 10px 10px;font-family:var(--display);font-size:17px;width:fit-content;max-width:100%}
   .flow-result i{width:38px;height:38px;border-radius:50%;background:var(--on-ink);display:grid;place-items:center;flex:none;font-style:normal;color:var(--ink)}
-  .partner-media{position:relative}
-  .partner-media img{border-radius:22px;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
   .for-who{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:22px}
   .for-who div{border-top:1.5px solid var(--line);padding-top:18px}
   .for-who h3{font-size:22px;margin-bottom:8px;color:var(--accent)}
   .for-who p{color:var(--muted);font-size:15.5px}
-  @media (max-width:980px){ .partner-card{grid-template-columns:1fr} .partner-media img{aspect-ratio:16/10} }
+
   @media (max-width:640px){ .flow{grid-template-columns:1fr 1fr} .for-who{grid-template-columns:1fr} }
 
   /* ---------- servicios (simples) ---------- */
-  .services-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
-  .svc{background:var(--paper);border-radius:24px;padding:26px 22px 22px;display:flex;flex-direction:column;min-height:300px;transition:transform .3s, box-shadow .3s;text-decoration:none}
-  .svc:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.08)}
-  .svc .num{font-family:var(--display);font-size:13px;color:var(--muted);letter-spacing:.1em}
-  .svc h3{font-size:clamp(20px,1.65vw,25px);line-height:1.1;margin:16px 0 12px}
-  .svc p{color:var(--muted);font-size:15px;line-height:1.5}
-  .svc .more{margin-top:auto;padding-top:20px;display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:500}
-  .svc .plus{width:32px;height:32px;border-radius:50%;background:var(--accent);color:var(--on-ink);display:grid;place-items:center;font-size:20px;line-height:1;transition:transform .3s}
-  .svc:hover .plus{transform:rotate(90deg)}
-  @media (max-width:1100px){ .services-grid{grid-template-columns:repeat(3,1fr)} }
-  @media (max-width:720px){ .services-grid{grid-template-columns:1fr 1fr} .svc{min-height:240px} }
-  @media (max-width:460px){ .services-grid{grid-template-columns:1fr} .svc{min-height:0} }
+  .svc-rail{display:flex;gap:8px;height:min(66vh,560px);min-height:430px}
+  .svc{position:relative;flex:1 1 0;min-width:0;overflow:hidden;border-radius:22px;text-decoration:none;color:#fff;transition:flex-grow .65s cubic-bezier(.2,.75,.2,1)}
+  .svc-rail:hover .svc{flex-grow:1}
+  .svc:first-child,.svc-rail .svc:hover,.svc-rail .svc:focus-visible{flex-grow:2.5}
+  .svc-rail:hover .svc:first-child:not(:hover){flex-grow:1}
+  .svc > img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(.55) brightness(.6);transition:filter .65s, transform .9s}
+  .svc:first-child > img,.svc:hover > img,.svc:focus-visible > img{filter:grayscale(0) brightness(.72);transform:scale(1.03)}
+  .svc-rail:hover .svc:first-child:not(:hover) > img{filter:grayscale(.55) brightness(.6);transform:none}
+  .svc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.12) 30%,rgba(0,0,0,.82))}
+  .svc-body{position:absolute;inset:auto 0 0 0;z-index:2;padding:clamp(18px,1.8vw,28px)}
+  .svc .num{font-family:var(--display);font-weight:600;font-size:12px;letter-spacing:.16em;opacity:.75;display:block}
+  .svc h3{font-size:16.5px;line-height:1.18;margin:10px 0 0;color:#fff;overflow-wrap:break-word}
+  .svc:first-child h3,.svc:hover h3,.svc:focus-visible h3{font-size:clamp(21px,1.7vw,28px);overflow-wrap:normal}
+  .svc-rail:hover .svc:first-child:not(:hover) h3{font-size:16.5px}
+  .svc-text{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .6s cubic-bezier(.2,.75,.2,1), opacity .45s}
+  .svc-text > span{overflow:hidden;display:block}
+  .svc:first-child .svc-text,.svc:hover .svc-text,.svc:focus-visible .svc-text{grid-template-rows:1fr;opacity:1}
+  .svc-rail:hover .svc:first-child:not(:hover) .svc-text{grid-template-rows:0fr;opacity:0}
+  .svc-text p{font-size:15px;line-height:1.5;margin:12px 0 0;max-width:36ch;color:rgba(255,255,255,.85)}
+  .svc .more{display:inline-flex;align-items:center;gap:10px;margin-top:18px;font-family:var(--display);font-weight:600;font-size:14px}
+  .svc .plus{width:30px;height:30px;border-radius:50%;background:#fff;color:#0A0A0A;display:grid;place-items:center;font-size:19px;line-height:1;transition:transform .3s, background .3s}
+  .svc:hover .plus{transform:rotate(90deg);background:var(--ocre);color:#fff}
+  @media (max-width:860px){
+    .svc-rail{flex-direction:column;height:auto;min-height:0;gap:10px}
+    .svc{flex:none!important;height:210px}
+    .svc > img,.svc-rail:hover .svc:first-child:not(:hover) > img{filter:grayscale(0) brightness(.62);transform:none}
+    .svc-text,.svc-rail:hover .svc:first-child:not(:hover) .svc-text{grid-template-rows:1fr;opacity:1}
+  }
 
   /* ---------- proyectos ---------- */
   .work-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
@@ -245,7 +263,7 @@
   @media (max-width:860px){ .why-grid{grid-template-columns:1fr} }
 
   /* ---------- CTAs ---------- */
-  .ctas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:clamp(70px,9vw,110px)}
+  .ctas{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;padding-bottom:clamp(70px,9vw,110px)}
   .cta{border-radius:26px;padding:34px 30px;display:flex;flex-direction:column;gap:18px;min-height:250px;text-decoration:none;transition:transform .3s}
   .cta:hover{transform:translateY(-5px)}
   .cta h3{font-size:clamp(28px,2.6vw,36px)}
@@ -302,7 +320,6 @@
   <div class="wrap nav">
     <div class="nav-left">
       <a class="brand" href="#top" aria-label="Ecos del Egeo, volver al inicio">
-        <img src="https://framerusercontent.com/images/jEC35aB2m8LPW0bCZ0dQqjBYTL0.png" alt="Logo de Ecos del Egeo: espiral naranja" width="40" height="40">
         Ecos del Egeo
       </a>
       <nav class="nav-links" aria-label="Accesos directos">
@@ -327,7 +344,6 @@
 <div class="menu inv" id="menu" role="dialog" aria-modal="true" aria-label="Menú principal">
   <div class="nav" style="max-width:var(--wrap);width:100%;margin:0 auto">
     <a class="brand" href="#top" data-close>
-      <img src="https://framerusercontent.com/images/jEC35aB2m8LPW0bCZ0dQqjBYTL0.png" alt="Logo de Ecos del Egeo: espiral naranja" width="40" height="40">
       Ecos del Egeo
     </a>
     <button class="icon-btn" id="closeMenu" aria-label="Cerrar menú">
@@ -374,14 +390,13 @@
     <figure class="hero-hands" aria-hidden="false">
       <img src="img/manos.jpg" alt="Una mano humana y una mano robótica articulada se acercan hasta casi tocarse sobre un fondo claro" width="1800" height="1200" fetchpriority="high">
     </figure>
-    <h1 class="reveal" style="transition-delay:.1s">Comunicación <em>comercial</em> para líderes y empresas</h1>
+    <h1 class="reveal" style="transition-delay:.1s">Comunicación <em>comercial</em> para <span class="ocre">líderes y empresas</span></h1>
     <p class="hero-sub reveal" style="transition-delay:.12s">Somos una empresa de comunicación comercial. Trabajamos con líderes y empresas sobre la percepción de tu marca, tu reputación y tu capacidad comercial.</p>
     <div class="hero-actions reveal" style="transition-delay:.24s">
       <a class="btn" href="#contacto">
         <span class="pill">Hablemos</span>
         <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
       </a>
-      <small><span class="dot" aria-hidden="true"></span>Respondemos en el día</small>
     </div>
   </div>
 
@@ -404,10 +419,6 @@
     <h2 class="slogan reveal">Impacto comercial para escalar tu negocio.</h2>
     <p class="reveal"><strong>¿Cómo?</strong> Estudiamos tu modelo de negocio, diseñamos la estrategia y la ejecutamos, con consultoría de negocios, marketing y producción audiovisual de alto impacto comercial.</p>
     <p class="reveal"><strong>El objetivo:</strong> potenciar tus canales de venta y tu posicionamiento.</p>
-    <a class="btn reveal" href="#contacto">
-      <span class="pill">Hablemos</span>
-      <span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-    </a>
   </div>
 </section>
 
@@ -426,9 +437,6 @@
           <li><b>Distribución</b>Publicamos, pautamos y medimos</li>
         </ol>
         <div class="flow-result"><i aria-hidden="true">→</i>Convertimos comunicación en oportunidades</div>
-      </div>
-      <div class="partner-media">
-        <img src="https://framerusercontent.com/images/o7dcZPhCy36S0yPLciYKJit7c.png?scale-down-to=1024" alt="Pieza de Ecos del Egeo: multitud cruzando una calle con la frase «En un mundo saturado de contenido generado con IA, el activo más escaso y valioso es la confianza. Por eso construimos: La Arquitectura de Reputación»" width="819" height="1024" loading="lazy">
       </div>
     </div>
 
@@ -460,36 +468,56 @@
       <p>Cinco servicios que funcionan solos o combinados, siempre al servicio de un objetivo comercial.</p>
     </div>
 
-    <div class="services-grid">
+    <div class="svc-rail reveal">
       <a class="svc reveal" href="#contacto">
-        <span class="num">001</span>
-        <h3>Consultoría de negocios</h3>
-        <p>Estudiamos tu modelo de negocio y diseñamos la estrategia.</p>
-        <span class="more">Consultar <span class="plus" aria-hidden="true">+</span></span>
+        <img src="https://framerusercontent.com/images/LT4swlTzgsNBVIhfIcet8tchT4A.jpg?scale-down-to=1024" alt="Sala de reuniones con una gran mesa de madera y sillas tapizadas, preparada para una sesión de trabajo" loading="lazy">
+        <span class="svc-body">
+          <span class="num">001</span>
+          <h3>Consultoría de negocios</h3>
+          <span class="svc-text"><span><p>Estudiamos tu modelo de negocio y diseñamos la estrategia.</p>
+            <span class="more">Consultar <span class="plus" aria-hidden="true">+</span></span>
+          </span></span>
+        </span>
       </a>
       <a class="svc reveal" href="#contacto">
-        <span class="num">002</span>
-        <h3>Estrategia de marketing y redes sociales</h3>
-        <p>Plan, contenido y pauta en los canales que venden.</p>
-        <span class="more">Consultar <span class="plus" aria-hidden="true">+</span></span>
+        <img src="https://framerusercontent.com/images/MdQPvPxDqVCXXRyTNMN6J5dH2E.jpg?scale-down-to=1024" alt="Dos representantes de una empresa entrevistados en un evento corporativo, junto al banner de Ecos del Egeo" loading="lazy">
+        <span class="svc-body">
+          <span class="num">002</span>
+          <h3>Estrategia de marketing y redes sociales</h3>
+          <span class="svc-text"><span><p>Plan, contenido y pauta en los canales que venden.</p>
+            <span class="more">Consultar <span class="plus" aria-hidden="true">+</span></span>
+          </span></span>
+        </span>
       </a>
       <a class="svc reveal" href="#contacto">
-        <span class="num">003</span>
-        <h3>Producción audiovisual de alto impacto comercial</h3>
-        <p>Videos, podcasts y coberturas que construyen reputación.</p>
-        <span class="more">Consultar <span class="plus" aria-hidden="true">+</span></span>
+        <img src="https://framerusercontent.com/images/aDgcX0R9hY0r5N1SLnys8Rafqo.jpg?scale-down-to=1024" alt="Dos directivos conversando frente a frente durante la grabación de un podcast en el estudio de Ecos del Egeo" loading="lazy">
+        <span class="svc-body">
+          <span class="num">003</span>
+          <h3>Producción audiovisual de alto impacto comercial</h3>
+          <span class="svc-text"><span><p>Videos, podcasts y coberturas que construyen reputación.</p>
+            <span class="more">Consultar <span class="plus" aria-hidden="true">+</span></span>
+          </span></span>
+        </span>
       </a>
       <a class="svc reveal" href="#contacto">
-        <span class="num">004</span>
-        <h3>Capacitaciones</h3>
-        <p>Entrenamos a tus equipos comerciales y de marketing.</p>
-        <span class="more">Consultar <span class="plus" aria-hidden="true">+</span></span>
+        <img src="https://framerusercontent.com/images/o7dcZPhCy36S0yPLciYKJit7c.png?scale-down-to=1024" alt="Vista aérea de personas cruzando una senda peatonal iluminada con luz cálida" style="object-position:50% 90%" loading="lazy">
+        <span class="svc-body">
+          <span class="num">004</span>
+          <h3>Capacitaciones</h3>
+          <span class="svc-text"><span><p>Entrenamos a tus equipos comerciales y de marketing.</p>
+            <span class="more">Consultar <span class="plus" aria-hidden="true">+</span></span>
+          </span></span>
+        </span>
       </a>
       <a class="svc reveal" href="#contacto">
-        <span class="num">005</span>
-        <h3>Asesoría en marca personal</h3>
-        <p>Construimos tu reputación como líder con estrategia, método y seguimiento mensual.</p>
-        <span class="more">Consultar <span class="plus" aria-hidden="true">+</span></span>
+        <img src="https://framerusercontent.com/images/aBBLCbOUfidG0zHsITOxfokze8.jpg?scale-down-to=1024" alt="Un autor sostiene su libro «Ciudades Azules» durante la presentación, frente al banner del evento" loading="lazy">
+        <span class="svc-body">
+          <span class="num">005</span>
+          <h3>Asesoría en marca personal</h3>
+          <span class="svc-text"><span><p>Construimos tu reputación como líder con estrategia, método y seguimiento mensual.</p>
+            <span class="more">Consultar <span class="plus" aria-hidden="true">+</span></span>
+          </span></span>
+        </span>
       </a>
     </div>
   </div>
@@ -644,11 +672,6 @@
     <p>Contanos tu objetivo y armamos una propuesta a medida.</p>
     <span class="row">Solicitar una reunión <i aria-hidden="true">→</i></span>
   </a>
-  <a class="cta cta-2 reveal" href="tel:+5491130446082">
-    <h3>¿Querés hablar con el socio comercial?</h3>
-    <p>Llamanos al (+54) 9 11 3044-6082.</p>
-    <span class="row">Agendar una llamada <i aria-hidden="true">→</i></span>
-  </a>
   <a class="cta cta-3 reveal" href="mailto:contacto@ecosdelegeo.com.ar?subject=Nuevo%20proyecto">
     <h3>¿Tenés un proyecto en mente?</h3>
     <p>Escribinos a contacto@ecosdelegeo.com.ar. Demos forma a tus ideas.</p>
@@ -664,7 +687,6 @@
     <div class="f-top">
       <div class="f-brand">
         <a class="brand" href="#top">
-          <img src="https://framerusercontent.com/images/jEC35aB2m8LPW0bCZ0dQqjBYTL0.png" alt="Logo de Ecos del Egeo: espiral naranja" width="40" height="40" loading="lazy">
           Ecos del Egeo
         </a>
         <p>Empresa de comunicación comercial con productora audiovisual inhouse en Buenos Aires. Impacto comercial para escalar tu negocio.</p>
